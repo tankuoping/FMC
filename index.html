@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMC — How to Approach an Attempt</title>
+<meta name="description" content="A DR/HTR decision framework for Fewest Moves, after the methods of Wen, Jay McNeill, and Radek B.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">FMC <b>·</b> The Approach</span>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="#idea">Idea</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#map">The hour</a>
+      <a href="#eo">EO → DR</a>
+      <a href="#subset">Subsets</a>
+      <a href="#twin">Twin HTR</a>
+      <a href="#finish">Finish</a>
+      <a href="#example">Example</a>
+      <a href="#sources">Sources</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">3×3×3 Fewest Moves · DR / HTR</p>
+    <h1>How to approach<br>an <em>attempt</em>.</h1>
+    <p class="lede">The hour is won by a <strong style="color:#eafffb">procedure</strong>, not by inspiration. This is the frame and the execution — what to decide, when, and why.</p>
+    <p class="by">After the methods of &nbsp;<b>Wen</b> &nbsp;·&nbsp; <b>Jay McNeill</b> &nbsp;·&nbsp; <b>Radek&nbsp;B</b></p>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. IDEA -->
+  <section id="idea" class="reveal">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The governing idea</h2></div>
+    <p class="lead">You are not finding <em>a</em> solution — you are <strong>sampling many candidates and keeping the best total.</strong></p>
+    <p>From a domino state most finishes are 13–14 moves; about 1 in 10 are 11 or fewer, ~1 in 40 are 10 or fewer, and the worst case is provably 18. You cannot see which one you hold, so generate many and rank them.</p>
+    <p><strong>Mean of 3 rewards the floor, not the ceiling.</strong> One DNF voids the round; a reliable 24 beats an 18 with two DNFs. Two rules sit under everything below:</p>
+    <div class="callout">
+      <p><strong>Triage cheaply and widely first.</strong> Then spend expensive effort <strong>only on the best-predicted candidates.</strong> The single behaviour that separates a 21 from a 25: triage by recognition early, rank by predicted total late.</p>
+    </div>
+  </section>
+
+  <!-- 2. PIPELINE -->
+  <section id="pipeline" class="reveal">
+    <div class="sec-head"><span class="sec-num">02</span><h2>The pipeline</h2></div>
+    <div class="pipe">
+      <div class="node"><span class="t">Scramble</span></div>
+      <div class="arrow">›</div>
+      <div class="node"><span class="t">EO</span><span class="s">orient edges</span></div>
+      <div class="arrow">›</div>
+      <div class="node"><span class="t">DRM / ARM</span><span class="s">setup step</span></div>
+      <div class="arrow">›</div>
+      <div class="node key"><span class="t">DR</span><span class="s">//x+y</span></div>
+      <div class="arrow">›</div>
+      <div class="node key"><span class="t">HTR</span><span class="s">subset</span></div>
+      <div class="arrow">›</div>
+      <div class="node"><span class="t">Finish</span><span class="s">FR / slice / ins.</span></div>
+      <div class="arrow">›</div>
+      <div class="node"><span class="t">Solved</span></div>
+    </div>
+    <p class="legend"><b>x</b> = DR length &nbsp;|&nbsp; <b>y</b> = quarter-turns the corners need (the best finish-length predictor) &nbsp;|&nbsp; <b>subset</b> = corner class + edges out of HTR.</p>
+  </section>
+
+  <!-- 3. THE HOUR -->
+  <section id="map" class="reveal">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The 60-minute map</h2></div>
+    <div class="time">
+      <div class="h">Time</div><div class="h">Do</div><div class="h">Gate / output</div>
+      <div class="row"><div class="c when">0–3</div><div class="c">EO census: every EO ≤4 moves, both axes, both directions, ≤1 premove.</div><div class="c gate">All short EOs on paper</div></div>
+      <div class="row"><div class="c when">3–8</div><div class="c">Triage EOs by <em>structure</em> (pairs, ARM-out) — keep ~4–6 best, <strong>not</strong> the shortest.</div><div class="c gate">Branches chosen</div></div>
+      <div class="row"><div class="c when">8–28</div><div class="c">DRM / ARM breadth → DR. Tag every DR <strong>//x+y</strong>; read its corners.</div><div class="c gate">~8–12 tagged DRs</div></div>
+      <div class="row"><div class="c when">28–45</div><div class="c">Rank by subset quality + (x + finish(y)). Finish the best 3–5 via HTR / FR.</div><div class="c gate">Running best solution</div></div>
+      <div class="row"><div class="c when">45–55</div><div class="c">Insertions on the best skeleton (slice / ABx / 4x).</div><div class="c gate">Polished best</div></div>
+      <div class="row"><div class="c when">55–58</div><div class="c"><strong>Verify twice</strong> on a clean cube; count ≤80 OBTM; no slice moves written.</div><div class="c gate">Submission-ready</div></div>
+      <div class="row"><div class="c when">58–60</div><div class="c">Write the final solution + ID neatly.</div><div class="c gate">Done</div></div>
+    </div>
+  </section>
+
+  <!-- 4. EO -->
+  <section id="eo" class="reveal">
+    <p class="sec-kicker">From scramble to a tagged DR list</p>
+    <div class="sec-head"><span class="sec-num">04</span><h2>EO — widen the net cheaply</h2></div>
+    <p>EO is the cheapest stage and it decides how many good DRs you will even see, so do it broadly before committing. Write down <strong>every EO ≤4 moves</strong> on both axes and on both the normal and inverse scramble; allow <strong>1 premove</strong> — premove abuse multiplies how many DR continuations a single short EO can reach.</p>
+    <div class="callout">
+      <h4>Which EO first — not simply the shortest.</h4>
+      <p>Triage by the structure that predicts a findable sub-7 EO→DR continuation (the features Rodney Kinney's DRM/ARM trees split on, all countable by eye): <strong>pairs</strong> (bad corner + bad edge together), <strong>side pairs</strong> (white pair on an F/B face), <strong>fake pairs</strong> (mis-oriented corner+edge), and <strong>corner-arm / edge-arm</strong> (pieces out of axial reduction). Keep the 4–6 branches with the best signal. <strong>A clean 4-move EO beats an ugly 3-move EO.</strong></p>
+    </div>
+    <div class="callout warn">
+      <h4>A common EO situation worth knowing</h4>
+      <p>Many 4–5 move EOs but only one 3-move EO? Don't just check one-move continuations off the shortest. <strong>Premove-abuse the 3-move EO against the 4-move pool</strong> — you add a move now but open far more good DRs, and you can frequently subtract it again later. This is exactly the kind of trade Wen's solves are built on: a slightly longer setup that lands a much better case.</p>
+    </div>
+  </section>
+
+  <!-- 5. FORK -->
+  <section id="fork" class="reveal">
+    <div class="sec-head"><span class="sec-num">05</span><h2>The DRM / ARM fork</h2></div>
+    <p>Between EO and DR you set up a recognizable case and count how far it is from DR. <strong>DRM</strong> measures the case as pieces-out (2c2e, 3c2e, 4c4e…). <strong>ARM / JZP</strong> — axial reduction, popularized by <strong>Jay McNeill</strong> — reaches DR <em>without quarter turns on the DR faces</em>, and biases toward clean, low-<strong>y</strong> corners.</p>
+    <div class="callout warn">
+      <h4>Rule for the fork</h4>
+      <p>Take <strong>ARM</strong> when out-of-AR counts are low — it pays directly in finish length. Take <strong>DRM</strong> when a small 2c2e / 3c2e case is close. Do <strong>not</strong> tunnel on one fork: a missed JZP is one of the most common ways strong solvers throw away a mean.</p>
+    </div>
+  </section>
+
+  <!-- 6. TAG -->
+  <section id="tag" class="reveal">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Record //x+y; read the corners now</h2></div>
+    <p>For <em>every</em> DR you land, immediately read the corner case with <strong><a href="https://youtu.be/Smb38w_rw1w" target="_blank" rel="noopener">Hyper Parity</a></strong> (Jay McNeill's recognition system) and write the <strong>//x+y</strong> tag. Because <strong>y</strong> predicts the finish better than <strong>x</strong>, this is the number you rank on later. Collect ~8–12 tagged DRs <em>before</em> finishing anything — resist the urge to chase the first one to completion.</p>
+    <div class="callout">
+      <p><span class="mono">U F2 U R&nbsp;&nbsp;//9+3</span> &nbsp;=&nbsp; a 9-move DR whose corners need 3 quarter-turns. Lower x is nice; <strong>lower y is what wins.</strong></p>
+    </div>
+  </section>
+
+  <!-- 7. SUBSET -->
+  <section id="subset" class="reveal">
+    <p class="sec-kicker">The heart — choosing the DR and reaching HTR</p>
+    <div class="sec-head"><span class="sec-num">07</span><h2>The subset pecking order</h2></div>
+    <p class="muted">This is where the move count is actually decided. <strong>Yurii Riabov's</strong> HTR-subset framework (the “<a href="https://docs.google.com/document/d/1_NMlyPh2Ifd1E0ivos-15Sp-by-KPxoOsj9JD4pJuHI" target="_blank" rel="noopener">Hitchhiker's Guide to HTR</a>”) turns the messy choice among your tagged DRs into a clean ranking.</p>
+    <table class="tbl">
+      <thead><tr><th>Tier</th><th>Subsets</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tier prem">PREMIUM</span></td><td><strong>4a1 0e</strong></td><td>Do first. Note it converts cheaply into 0c0 4e / 4b2 4e (see §8).</td></tr>
+        <tr><td><span class="tier good">GOOD</span></td><td>2c4, 4c4, 4b2 4e at low x</td><td>Quick look; finish if x is competitive.</td></tr>
+        <tr><td><span class="tier marg">MARGINAL</span></td><td>high-edge / mid-QT cases</td><td>Only if x is very low.</td></tr>
+        <tr><td><span class="tier skip">SKIP</span></td><td><strong>4b5</strong> and high-QT junk</td><td>Don't spend the hour here. Walk away.</td></tr>
+      </tbody>
+    </table>
+    <p class="legend">The subset <em>is</em> the finish predictor. Rank your tagged DRs by subset quality, not by raw x — a 10-move DR with 4qt corners routinely loses to an 11-move DR with 2qt.</p>
+    <div class="callout">
+      <h4>Decode the name: the digit is the corner QT count</h4>
+      <p>In <strong>4a1 / 4a2 / 4b2 / 4b5 …</strong> the number is how many quarter-turns the corners need, and it tracks the reduction chain (from the <a href="https://docs.google.com/spreadsheets/d/1ZhulzHeNgv2Hiy4x9R1MzsMRlPlI-E8DRiHFJlPlboM" target="_blank" rel="noopener">HTR subset map</a>): <strong>4a1</strong> (1 QT) reduces straight toward solved corners (0c0); <strong>4b2</strong> → 4a1 → 0c0; <strong>2c5</strong> → 2c4 → 2c3; <strong>4b5</strong> (5 QT) is the long way round. Lower digit = shorter finish.</p>
+    </div>
+    <div class="callout">
+      <h4>The numbers behind the order</h4>
+      <p>From the <a href="https://docs.google.com/spreadsheets/d/17iChOoeB205t3wHTXMLrjM9si2vtxRgFeYR2z3pn1i0" target="_blank" rel="noopener">HTR Subset Stats</a> (Aedan Bryant), the HTR step averages ~<strong>5.5 moves for 0qt&nbsp;2E</strong> (~11.7 full solve) and climbs to ~<strong>11.6 for 3qt&nbsp;4E</strong> (~14.7 solve). That is a <strong>~3-move swing in the final result from subset choice alone</strong> — the reason you rank on the subset, not on x.</p>
+    </div>
+  </section>
+
+  <!-- 8. CONVERT -->
+  <section id="convert" class="reveal">
+    <div class="sec-head"><span class="sec-num">08</span><h2>The convert-up rule</h2></div>
+    <p>DR length is <strong>negotiable</strong>. Spending 1–2 moves to move from a bad <strong>y</strong> to a good one usually wins: from a <strong>4a1 0e</strong> switch the short reductions into <strong>4b2 4e</strong> or <strong>0c0 4e</strong>; or <em>extend the EO</em> to land a different, better 4a1 4e. Buy a better subset cheaply rather than forcing a long finish on a bad one.</p>
+    <div class="callout">
+      <h4>The reduction map makes this concrete</h4>
+      <p>Each subset has a known "next case" it reduces into: <span class="mono">4b2 → 4a1 → 0c0</span>, <span class="mono">4a2 → 4a1</span>, <span class="mono">2c5 → 2c4 → 2c3</span>. A quarter-turn that walks one step <em>down</em> this chain often shortens the whole finish — the <a href="https://docs.google.com/spreadsheets/d/1fPCjS1ZQlP_Munut9MQkSbsL3CEdtT3LC5h3R8OMHGw" target="_blank" rel="noopener">Extra Quarter-Turn stats</a> (Levi Gibson) show the right extra turn saving up to ~<strong>3 moves</strong> on the worst cases. Pick the QT that converts — not one that wanders.</p>
+    </div>
+  </section>
+
+  <!-- 9. TWIN HTR  (Radek's theory) -->
+  <section id="twin" class="reveal">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Radek's twin-HTR theory</h2></div>
+    <p>Every HTR continuation has a <strong>twin</strong>: a conjugate / opposite-direction continuation that solves the same corner case by a near-symmetric path. For a given DR the two twins are usually within one move of each other — and one is frequently <em>shorter</em>, or leaves a cleaner slice.</p>
+    <div class="callout">
+      <h4>The discipline</h4>
+      <p>When you find an HTR of length <span class="mono">n</span>, <strong>before committing, generate its twin</strong> — the mirror of your HTR triggers, the other of U/D, or the HTR taken on the inverse — and compare <span class="mono">n</span> against <span class="mono">n_twin</span> <em>and</em> the slice quality each leaves. Keep both candidates and take the better total.</p>
+      <p>Do it <strong>immediately</strong>, not later. Radek's cautionary case: he had a 5-QT HTR, tried the symmetric continuation one move longer, skipped checking the twin, and only came back to it at minute 59 — too late to slice and submit. The twin is cheap to find and expensive to miss.</p>
+    </div>
+  </section>
+
+  <!-- 10. DR-BREAKING -->
+  <section id="break" class="reveal">
+    <div class="sec-head"><span class="sec-num">10</span><h2>DR-breaking block commutators</h2></div>
+    <p>When the case is bad, <strong>intentionally break DR</strong> with a block commutator (e.g. <span class="mono">R U R' B2 …</span> and its slice variants) to convert it into a better subset. The trick: <strong>treat a block as a single corner piece</strong> — insert, interchange, undo. If you can do corner commutators, you already own this.</p>
+  </section>
+
+  <!-- 11. FINISH -->
+  <section id="finish" class="reveal">
+    <p class="sec-kicker">Finish, insertions, and not DNFing</p>
+    <div class="sec-head"><span class="sec-num">11</span><h2>The finish ladder &amp; slice insertions</h2></div>
+    <p>Solve from HTR, dropping to <strong>FR</strong> (floppy, <span class="mono">&lt;F2 B2 R2 L2&gt;</span>) when the ending is half-turn heavy and floppy is cleaner. With edges oriented and many half-turns post-DR, <strong>edge insertions are efficient and corner insertions less so</strong> — bias accordingly.</p>
+    <p class="muted">When the finish contains sliceable U/D pairs, insert E-layer moves that cancel each other while removing real moves (<a href="https://sebastiano.tronto.net/speedcubing/slice-theory/" target="_blank" rel="noopener">Tronto's theory</a>):</p>
+    <ul class="slices">
+      <li><strong>2-slice</strong> <span class="mono">E E'</span>: place the partner so the moves between form an <b>I-sequence</b> — a floppy sequence that doesn't move E-edges, e.g. <span class="mono">R2 F2 L2</span>.</li>
+      <li><strong>2-slice</strong> <span class="mono">E2 E2</span>: needs an I-sequence <em>or</em> a <b>D-sequence</b> — a single diagonal swap, e.g. <span class="mono">F2 B2</span>.</li>
+      <li><strong>3-slice</strong> patterns (only these): <span class="mono">E(I)E(I)E2, E(I)E(D)E2, E(I)E2(I)E, E(D)E2(D)E</span>.</li>
+      <li><strong>4x</strong> (centers swapped, edges solved): two same-direction E separated by a <b>D-sequence</b> solves it — <em>not</em> an I-sequence.</li>
+    </ul>
+    <p style="margin-top:18px"><strong>Skeleton insertions (ABx).</strong> Reduce to <strong>AB3c / AB2c2c / AB3e</strong> and insert the commutator with maximum cancellation. Number insertions in the order you find them and track the <strong>+N</strong> cost (moves added after cancellation); <strong>+0</strong> is a perfect placement.</p>
+  </section>
+
+  <!-- 12. LEGAL -->
+  <section id="legal" class="reveal">
+    <div class="sec-head"><span class="sec-num">12</span><h2>Don't DNF — legal &amp; verification</h2></div>
+    <div class="callout warn">
+      <p><strong>E2e:</strong> your solution must not be related to the scramble; the Delegate can ask you to explain every move, so keep your recon.</p>
+      <p><strong>OBTM:</strong> face turns and wide moves count 1 each, rotations score 0 but count toward the 80 cap, and <strong>no slice moves (M/S/E) in the written solution</strong> — express them as wide moves + rotations.</p>
+      <p><strong>Verify twice</strong> on a clean cube before writing. In Mean-of-3 this is non-negotiable.</p>
+    </div>
+  </section>
+
+  <!-- 13. EXAMPLE -->
+  <section id="example" class="reveal">
+    <div class="sec-head"><span class="sec-num">13</span><h2>Worked example</h2></div>
+    <div class="example">
+      <p class="tag">Wen · Tribox Weekly · 20</p>
+<pre>Scramble  R' U' F L D2 R U2 L R U2 B2 D U2 L F L' R2 B D' B R B' R' U' F
+
+<span class="hl">B' D (U' R' D) [R U2 F2 B2] R   // 4a2 2e  (10)</span>
+(B' R2 F' L2 R2 B' U2 B')        // 18, to M + S
+[] -&gt; L F2 U2 L' R F2            // 20, slice +0</pre>
+      <p class="read"><b>Reading it:</b> ( ) = moves on the inverse; [ ] = an insertion slot filled later. Wen reaches the <b>4a2 2e</b> subset in 10, takes HTR to 18 leaving an M+S slice, then the slice insertion closes it at <b>20 with +0 waste</b>. The whole funnel — short setup, good subset, clean finish — in one solve.</p>
+    </div>
+  </section>
+
+  <!-- 14. SOURCES -->
+  <section id="sources" class="reveal">
+    <div class="sec-head"><span class="sec-num">14</span><h2>Sources &amp; data</h2></div>
+    <p class="muted">Everything this guide draws on. <span class="got">✓</span> marks sheets/pages read and folded into the text above; the rest are sign-in-gated docs and videos kept here for reference. All open in a new tab.</p>
+    <div class="cards">
+
+      <div class="card">
+        <h4>EO &amp; DR</h4>
+        <ul class="reflist">
+          <li><a href="https://docs.google.com/document/d/1E_5wSKvQFXXZY4f3xLM76qMUrVGp9Pe7vgotS0X-T4U" target="_blank" rel="noopener">DR method</a> <span class="by">doc</span></li>
+          <li><a href="https://youtu.be/VfM561dL4Do" target="_blank" rel="noopener">DR walkthrough 1</a> · <a href="https://youtu.be/Axr0xZSklWE" target="_blank" rel="noopener">2</a> <span class="by">video</span></li>
+          <li><a href="https://docs.google.com/document/d/16nu10y1JkUmVDC11c1h_ULzAl4Vze7zR" target="_blank" rel="noopener">DR terminology</a> <span class="by">doc</span></li>
+          <li><span class="got">✓</span> <a href="https://rodneykinney.github.io/DRM-ARM-stats/drm_trees/" target="_blank" rel="noopener">DRM / ARM findability trees</a> <span class="by">Kinney</span></li>
+          <li><a href="https://docs.google.com/spreadsheets/d/1_2PmFv1KyBX335SjSb4oweS0sx804fIhbuP50D-gBj4" target="_blank" rel="noopener">DRM stats</a> · <a href="https://docs.google.com/spreadsheets/d/13fSwUROzP0hZQV1Cn96GndWbPy4UrsHiYTaWFSeWtJs" target="_blank" rel="noopener">ARM stats</a></li>
+          <li><a href="https://docs.google.com/spreadsheets/d/1K38k5BQUV5PQh4ZmeJGNfrRZbnuhVePp4CLqyCIelm4" target="_blank" rel="noopener">EO-for-DR stats</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>HTR &amp; subsets</h4>
+        <ul class="reflist">
+          <li><a href="https://docs.google.com/document/d/1_NMlyPh2Ifd1E0ivos-15Sp-by-KPxoOsj9JD4pJuHI" target="_blank" rel="noopener">Hitchhiker's Guide to HTR</a> <span class="by">Riabov</span></li>
+          <li><a href="https://docs.google.com/document/d/1HjS92UBCeCasbW44ezE0fjt5vmWQvlfkaC4rA113nmw" target="_blank" rel="noopener">HTR theory &amp; triggers</a> <span class="by">doc</span></li>
+          <li><a href="https://youtu.be/Smb38w_rw1w" target="_blank" rel="noopener">Hyper Parity</a> <span class="by">McNeill</span></li>
+          <li><span class="got">✓</span> <a href="https://docs.google.com/spreadsheets/d/1ZhulzHeNgv2Hiy4x9R1MzsMRlPlI-E8DRiHFJlPlboM" target="_blank" rel="noopener">HTR subset map (reduction pathways)</a></li>
+          <li><span class="got">✓</span> <a href="https://jtuu.be/subsets.html" target="_blank" rel="noopener">DR Subset Generator</a> <span class="by">JTuu</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Subset &amp; case data</h4>
+        <ul class="reflist">
+          <li><span class="got">✓</span> <a href="https://docs.google.com/spreadsheets/d/17iChOoeB205t3wHTXMLrjM9si2vtxRgFeYR2z3pn1i0" target="_blank" rel="noopener">HTR Subset Stats</a> <span class="by">Bryant</span></li>
+          <li><span class="got">✓</span> <a href="https://docs.google.com/spreadsheets/d/1fPCjS1ZQlP_Munut9MQkSbsL3CEdtT3LC5h3R8OMHGw" target="_blank" rel="noopener">Extra Quarter-Turn Stats</a> <span class="by">Gibson</span></li>
+          <li><span class="got">✓</span> <a href="https://docs.google.com/spreadsheets/d/1Psxiz8efIL74NPCm6CwAt6cID2KDXYj6lHpR_H5Dero" target="_blank" rel="noopener">htr_4b2 all cases</a></li>
+          <li><a href="https://docs.google.com/spreadsheets/d/1Vo6XzCFtJ-HEAuaBmk_pac-sJ3TbxEBb7BKsRJ_2wpA" target="_blank" rel="noopener">HTR optimal-path distributions</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Finish, slice &amp; VR</h4>
+        <ul class="reflist">
+          <li><span class="got">✓</span> <a href="https://sebastiano.tronto.net/speedcubing/slice-theory/" target="_blank" rel="noopener">n-slice insertion theory</a> <span class="by">Tronto</span></li>
+          <li><a href="https://youtu.be/ajVWe1h5Ic4" target="_blank" rel="noopener">Floppy reduction</a> <span class="by">video</span></li>
+          <li><a href="https://www.youtube.com/watch?v=Er_qskmjljE" target="_blank" rel="noopener">Insertions for HTR</a> <span class="by">video</span></li>
+          <li><a href="https://docs.google.com/document/d/1zMUmAQR0pMxKWbdTmOIYrbU1bvDbPo7p5H9EabJfkrI" target="_blank" rel="noopener">Practical VR</a> · <a href="https://docs.google.com/document/d/18HQP4z5vbbk1dbvazjd5GGdaVwiiT2GXTcSAMYSUP2g" target="_blank" rel="noopener">VR</a></li>
+          <li><a href="https://www.youtube.com/playlist?list=PL0DmWpJUeHN-o0OKYhDe7w8O6GahIvOtx" target="_blank" rel="noopener">VR video playlist</a></li>
+          <li><a href="https://docs.google.com/document/d/1V4aa3O40bb9TCMmCSoAcSozO7FdJBihT96jVOBYQiDs" target="_blank" rel="noopener">Slicing with rNISS</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Practice &amp; tools</h4>
+        <ul class="reflist">
+          <li><a href="https://333.fm" target="_blank" rel="noopener">333.fm</a> <span class="by">daily / weekly practice</span></li>
+          <li><a href="https://jtuu.be/subsets.html" target="_blank" rel="noopener">DR Subset Generator</a> <span class="by">drill cases</span></li>
+          <li><a href="https://nissy.tronto.net" target="_blank" rel="noopener">Nissy</a> <span class="by">substep solver</span></li>
+          <li>insertion finder &amp; slicey finder <span class="by">verify optimality</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>This guide's voices</h4>
+        <ul class="reflist">
+          <li><strong>Wen</strong> <span class="by">breadth + subset selection</span></li>
+          <li><strong>Jay McNeill</strong> <span class="by">ARM/JZP, Hyper Parity</span></li>
+          <li><strong>Radek B</strong> <span class="by">twin-HTR theory</span></li>
+          <li><strong>Yurii Riabov</strong> <span class="by">HTR subsets</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p><b>FMC — How to Approach an Attempt.</b> A DR/HTR decision framework, after the methods of Wen, Jay McNeill, and Radek B.</p>
+    <p class="note">Subset rankings are now calibrated against the HTR Subset Stats and Extra Quarter-Turn data linked above; the slice rules follow Tronto's published theory. The two "VR" docs and the rNISS slicing doc are sign-in-gated and are listed for reference rather than summarized.</p>
+  </div>
+</footer>
+
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
