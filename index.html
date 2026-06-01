@@ -67,7 +67,7 @@
       <div class="arrow">›</div>
       <div class="node key"><span class="t">DR</span><span class="s">//x+y</span></div>
       <div class="arrow">›</div>
-      <div class="node key"><span class="t">HTR</span><span class="s">subset</span></div>
+      <div class="node key gold"><span class="t">HTR</span><span class="s">subset</span></div>
       <div class="arrow">›</div>
       <div class="node"><span class="t">Finish</span><span class="s">FR / slice / ins.</span></div>
       <div class="arrow">›</div>
@@ -83,7 +83,7 @@
       <div class="h">Time</div><div class="h">Do</div><div class="h">Gate / output</div>
       <div class="row"><div class="c when">0–3</div><div class="c">EO census: every EO ≤4 moves, both axes, both directions, ≤1 premove.</div><div class="c gate">All short EOs on paper</div></div>
       <div class="row"><div class="c when">3–8</div><div class="c">Triage EOs by <em>structure</em> (pairs, ARM-out) — keep ~4–6 best, <strong>not</strong> the shortest.</div><div class="c gate">Branches chosen</div></div>
-      <div class="row"><div class="c when">8–28</div><div class="c">DRM / ARM breadth → DR. Tag every DR <strong>//x+y</strong>; read its corners.</div><div class="c gate">~8–12 tagged DRs</div></div>
+      <div class="row"><div class="c when">8–28</div><div class="c">DRM / ARM breadth → DR, <strong>on both the normal and the inverse</strong>. Tag every DR <strong>//x+y</strong>; read its corners.</div><div class="c gate">~8–12 tagged DRs</div></div>
       <div class="row"><div class="c when">28–45</div><div class="c">Rank by subset quality + (x + finish(y)). Finish the best 3–5 via HTR / FR.</div><div class="c gate">Running best solution</div></div>
       <div class="row"><div class="c when">45–55</div><div class="c">Insertions on the best skeleton (slice / ABx / 4x).</div><div class="c gate">Polished best</div></div>
       <div class="row"><div class="c when">55–58</div><div class="c"><strong>Verify twice</strong> on a clean cube; count ≤80 OBTM; no slice moves written.</div><div class="c gate">Submission-ready</div></div>
@@ -123,6 +123,10 @@
     <div class="callout">
       <p><span class="mono">U F2 U R&nbsp;&nbsp;//9+3</span> &nbsp;=&nbsp; a 9-move DR whose corners need 3 quarter-turns. Lower x is nice; <strong>lower y is what wins.</strong></p>
     </div>
+    <div class="callout warn">
+      <h4>Search the inverse for every EO and every DR — always</h4>
+      <p>The inverse scramble is just a second scramble whose EO or DR is often <em>shorter</em>; searching it roughly doubles your candidate pool for free, so look at both sides for every step. Note what NISS actually is: <strong>not a tool, just the switch</strong> — the act of flipping to the inverse (moves written in parentheses) so a normal-side EO can join an inverse-side DR and still un-NISS into one legal solution. The win lives in the inverse scramble; NISS is only the door to it.</p>
+    </div>
   </section>
 
   <!-- 7. SUBSET -->
@@ -140,11 +144,11 @@
       </tbody>
     </table>
     <p class="legend">The subset <em>is</em> the finish predictor. Rank your tagged DRs by subset quality, not by raw x — a 10-move DR with 4qt corners routinely loses to an 11-move DR with 2qt.</p>
-    <div class="callout">
+    <div class="callout gold">
       <h4>Decode the name: the digit is the corner QT count</h4>
       <p>In <strong>4a1 / 4a2 / 4b2 / 4b5 …</strong> the number is how many quarter-turns the corners need, and it tracks the reduction chain (from the <a href="https://docs.google.com/spreadsheets/d/1ZhulzHeNgv2Hiy4x9R1MzsMRlPlI-E8DRiHFJlPlboM" target="_blank" rel="noopener">HTR subset map</a>): <strong>4a1</strong> (1 QT) reduces straight toward solved corners (0c0); <strong>4b2</strong> → 4a1 → 0c0; <strong>2c5</strong> → 2c4 → 2c3; <strong>4b5</strong> (5 QT) is the long way round. Lower digit = shorter finish.</p>
     </div>
-    <div class="callout">
+    <div class="callout gold">
       <h4>The numbers behind the order</h4>
       <p>From the <a href="https://docs.google.com/spreadsheets/d/17iChOoeB205t3wHTXMLrjM9si2vtxRgFeYR2z3pn1i0" target="_blank" rel="noopener">HTR Subset Stats</a> (Aedan Bryant), the HTR step averages ~<strong>5.5 moves for 0qt&nbsp;2E</strong> (~11.7 full solve) and climbs to ~<strong>11.6 for 3qt&nbsp;4E</strong> (~14.7 solve). That is a <strong>~3-move swing in the final result from subset choice alone</strong> — the reason you rank on the subset, not on x.</p>
     </div>
@@ -154,7 +158,7 @@
   <section id="convert" class="reveal">
     <div class="sec-head"><span class="sec-num">08</span><h2>The convert-up rule</h2></div>
     <p>DR length is <strong>negotiable</strong>. Spending 1–2 moves to move from a bad <strong>y</strong> to a good one usually wins: from a <strong>4a1 0e</strong> switch the short reductions into <strong>4b2 4e</strong> or <strong>0c0 4e</strong>; or <em>extend the EO</em> to land a different, better 4a1 4e. Buy a better subset cheaply rather than forcing a long finish on a bad one.</p>
-    <div class="callout">
+    <div class="callout gold">
       <h4>The reduction map makes this concrete</h4>
       <p>Each subset has a known "next case" it reduces into: <span class="mono">4b2 → 4a1 → 0c0</span>, <span class="mono">4a2 → 4a1</span>, <span class="mono">2c5 → 2c4 → 2c3</span>. A quarter-turn that walks one step <em>down</em> this chain often shortens the whole finish — the <a href="https://docs.google.com/spreadsheets/d/1fPCjS1ZQlP_Munut9MQkSbsL3CEdtT3LC5h3R8OMHGw" target="_blank" rel="noopener">Extra Quarter-Turn stats</a> (Levi Gibson) show the right extra turn saving up to ~<strong>3 moves</strong> on the worst cases. Pick the QT that converts — not one that wanders.</p>
     </div>
